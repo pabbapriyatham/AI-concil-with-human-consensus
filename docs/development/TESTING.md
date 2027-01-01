@@ -4,7 +4,7 @@
 .venv\Scripts\python -m pytest -q
 .venv\Scripts\python -m ruff check app backend tests scripts
 npm.cmd run lint --prefix frontend
-node --test frontend/tests/sse.test.js
+node --test frontend/tests/sse.test.js frontend/tests/suggest.test.js
 npm.cmd run build --prefix frontend
 .venv\Scripts\python -m scripts.demo
 .venv\Scripts\python -m scripts.evaluate

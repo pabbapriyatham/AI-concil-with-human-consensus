@@ -1,0 +1,26 @@
+.question-input { flex: 1; min-width: 0; }
+.question-field { position: relative; }
+.question-field textarea { display: block; width: 100%; }
+.category-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.category-chips button { padding: 6px 11px; border: 1px solid #dfdae7; border-radius: 16px; background: white; color: #62586c; font: inherit; font-size: 12px; cursor: pointer; }
+.category-chips button:hover:not(:disabled) { border-color: #9274b1; }
+.category-chips button[aria-pressed=true] { background: #66517e; border-color: #66517e; color: white; }
+.category-chips button:disabled { opacity: .5; cursor: not-allowed; }
+.suggestion-list { position: absolute; z-index: 20; left: 0; right: 0; max-height: 340px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: white; border: 1px solid #dfdae7; border-radius: 9px; box-shadow: 0 10px 28px #41364d24; }
+.question-input.below .suggestion-list { top: calc(100% + 6px); }
+.question-input.above .suggestion-list { bottom: calc(100% + 6px); }
+/* The list opens upwards here, so the categories go under the text box where it cannot cover them. */
+.question-input.above { display: flex; flex-direction: column; }
+.question-input.above .category-chips { order: 1; margin: 10px 0 0; }
+.suggestion-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; line-height: 1.45; font-weight: 600; color: #3c3447; }
+.suggestion-list li:hover { background: #f6f3f9; }
+.suggestion-list li[aria-selected=true] { background: #e8e0f0; }
+.suggestion-list .typed { font-weight: 400; }
+.suggestion-list em { flex: none; font-style: normal; font-weight: 400; font-size: 11px; color: #766b80; }
+.category-note { order: 2; margin-top: 8px; font-size: 12px; color: #766b80; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 700px) {
+  .category-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .category-chips button { flex: none; }
+  .suggestion-list li { flex-direction: column; gap: 3px; }
+}

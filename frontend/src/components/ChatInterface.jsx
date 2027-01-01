@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
+import QuestionInput from './QuestionInput';
 import Stage1 from './Stage1';
 import Stage2 from './Stage2';
 import Stage3 from './Stage3';
@@ -122,11 +123,14 @@ export default function ChatInterface({
 
       {conversation && (
         <form className="input-form" onSubmit={handleSubmit}>
-          <textarea
+          <QuestionInput
+            id="council-question"
+            placement="above"
+            aria-label="Your question"
             className="message-input"
             placeholder="Ask your question... (Shift+Enter for new line, Enter to send)"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={setInput}
             onKeyDown={handleKeyDown}
             disabled={isLoading}
             rows={3}

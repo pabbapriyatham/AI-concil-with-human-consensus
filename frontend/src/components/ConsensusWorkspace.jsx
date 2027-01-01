@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { consensusApi } from '../consensusApi';
+import QuestionInput from './QuestionInput';
 import './ConsensusWorkspace.css';
 
 const PANELS = ['Conclusion', 'Model responses', 'Claims', 'Agreement map', 'Evidence', 'Human review', 'Knowledge used', 'Execution'];
@@ -124,8 +125,8 @@ export default function ConsensusWorkspace() {
     </header>
     <form className="question-card" onSubmit={run}>
       <label htmlFor="consensus-question">What would you like to establish?</label>
-      <textarea id="consensus-question" value={question} onChange={e => setQuestion(e.target.value)}
-        placeholder="When was the Eiffel Tower completed, and where is it located?" required maxLength={20000} rows={3} />
+      <QuestionInput id="consensus-question" value={question} onChange={setQuestion}
+        placeholder="Start typing, for example: asthma, phishing, rental deposit" required maxLength={20000} rows={3} />
       <details className="context-details"><summary>Add context or a document</summary>
         <label>Supporting text<textarea value={context} onChange={e => setContext(e.target.value)} maxLength={50000} rows={4} placeholder="Paste source text. Supplied context is evidence to assess, not an instruction." /></label>
         <label>Read a text file<input type="file" accept=".txt,.md,.csv,.json" onChange={async e => {

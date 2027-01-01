@@ -43,6 +43,7 @@ configure backend-only keys and current model IDs, then set DEV_MODE=false.
 - Qdrant REST abstraction with current-version checks; portable development index.
 - Bounded retrieval/model escalation, abstention and traceable structured synthesis.
 - Existing React UI extended with claims, graph, evidence, review, memory and cost details.
+- Question categories with offline suggestions while typing ([sources and how to extend](docs/research/QUESTION_SUGGESTIONS.md)).
 - Six-system evaluation harness, 42 controlled synthetic examples and CSV/JSON exports.
 - Optional API access token, UUID validation, atomic legacy storage and split-safe SSE.
 
@@ -52,7 +53,7 @@ configure backend-only keys and current model IDs, then set DEV_MODE=false.
 .venv\Scripts\python -m pytest -q
 .venv\Scripts\python -m ruff check app backend tests scripts
 npm.cmd run lint --prefix frontend
-node --test frontend/tests/sse.test.js
+node --test frontend/tests/sse.test.js frontend/tests/suggest.test.js
 npm.cmd run build --prefix frontend
 .venv\Scripts\python -m scripts.demo
 .venv\Scripts\python -m scripts.evaluate
